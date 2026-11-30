@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncGenerator, Callable
 from contextlib import asynccontextmanager
 from enum import StrEnum
 from typing import Any
@@ -119,7 +119,7 @@ class DatabaseHandle:
             raise RuntimeError("Database is not running")
 
     @asynccontextmanager
-    async def session(self) -> AsyncIterator[AsyncSession]:
+    async def session(self) -> AsyncGenerator[AsyncSession]:
         """Yield a short-lived session and roll it back when an operation fails."""
 
         self._require_running()
@@ -131,7 +131,7 @@ class DatabaseHandle:
                 raise
 
     @asynccontextmanager
-    async def transaction(self) -> AsyncIterator[AsyncSession]:
+    async def transaction(self) -> AsyncGenerator[AsyncSession]:
         """Yield a session inside a transaction managed by SQLAlchemy."""
 
         async with self.session() as session:

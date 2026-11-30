@@ -20,9 +20,9 @@ class DatabaseConfig:
     max_overflow: int | None = 10
     pool_timeout: float | None = 30.0
     pool_recycle: int | None = 1800
-    connect_args: Mapping[str, Any] = field(default_factory=dict)
-    execution_options: Mapping[str, Any] = field(default_factory=dict)
-    engine_options: Mapping[str, Any] = field(default_factory=dict)
+    connect_args: Mapping[str, Any] = field(default_factory=dict[str, Any])
+    execution_options: Mapping[str, Any] = field(default_factory=dict[str, Any])
+    engine_options: Mapping[str, Any] = field(default_factory=dict[str, Any])
 
     def __post_init__(self) -> None:
         parsed = make_url(self.url)
